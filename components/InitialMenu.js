@@ -9,29 +9,23 @@ export default function InitialMenu() {
   // useRouter é o que permite trocar de página pelo código
   const router = useRouter();
 
-  // false = só o press a button aparece, true = os 3 botões do menu aparecem
-  const [menuAberto, setMenuAberto] = useState(false);
+  const [pressActive, setPressActive] = useState(false);
 
-  // true = a tela preta está aparecendo (o fade)
   const [escurecendo, setEscurecendo] = useState(false);
 
-  // roda quando a animação do press a button termina
   function abrirMenu() {
-    setMenuAberto(true);
+    setPressActive(true);
   }
 
-  // roda quando a animação do botão "sobre mim" termina
   function comecarFade() {
     setEscurecendo(true);
   }
 
-  // roda quando a tela preta termina de cobrir tudo
   function irParaSobreMim() {
     router.push("/sobremim");
   }
 
-  // antes do clique: mostra só o press a button
-  if (menuAberto === false) {
+  if (pressActive === false) {
     return (
       <AnimatedButton aoTerminar={abrirMenu} className="absolute inset-x-0 bottom-[19%] h-[9%]">
         <span className="text-[1.6vw] uppercase tracking-[0.2em] text-white">Press A button</span>
@@ -39,7 +33,7 @@ export default function InitialMenu() {
     );
   }
 
-  // depois do clique: mostra os 3 botões, um embaixo do outro
+  // dps do click vai mostra os 3 botão
   return (
     <>
       <div className="absolute inset-x-0 bottom-[11%] flex h-[27%] flex-col">
@@ -58,8 +52,13 @@ export default function InitialMenu() {
 
       {/* a tela preta: só existe depois de clicar em "sobre mim" */}
       {escurecendo && (
-        <motion.div className="fixed inset-0 z-50 bg-black" initial={{ opacity: 0 }} animate={{ opacity: 1 }} 
-        transition={{ duration: 0.6 }} onAnimationComplete={irParaSobreMim}/>)}
-    </>
+        <motion.div
+          className="fixed inset-0 z-50 bg-black"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          onAnimationComplete={irParaSobreMim}/>
+      )}
+      </>
   );
 }
