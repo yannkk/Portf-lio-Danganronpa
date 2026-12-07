@@ -1,11 +1,19 @@
 @import "tailwindcss";
 
+/* fonte pixelada dos botões */
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/fonts/press_start_2p/PressStart2P.ttf") format("truetype");
+  font-display: swap;
+}
+
 @theme {
   --color-dr-pink: #ff1f7a;
   --color-dr-black: #0d0d0d;
   --color-dr-blue: #3b7fdb;
   --color-dr-ground: #8f8f8f;
   --color-dr-red: #fb2542;
+  --font-pixel: "Press Start 2P", monospace;
 }
 
 body {
